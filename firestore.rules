@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidWish(data) {
+      return data.keys().hasAll(['text', 'author', 'createdAt', 'colorIndex'])
+        && data.keys().size() == 4
+        && data.text is string && data.text.size() > 0 && data.text.size() <= 200
+        && data.author is string && data.author.size() > 0 && data.author.size() <= 50
+        && data.colorIndex is int
+        && data.createdAt == request.time;
+    }
+
+    match /wishes/{wishId} {
+      // Public read for the wall of wishes
+      allow list: if true;
+      allow get: if true;
+      
+      // Anyone can post a wish (anonymous allowed for this specific fun app unless requested otherwise)
+      // and we use the validation helper
+      allow create: if isValidWish(incoming());
+      
+      // No updates or deletes from the client for now to keep it as a guestbook
+      allow update, delete: if false;
+    }
+  }
+}

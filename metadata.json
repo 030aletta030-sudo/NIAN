@@ -1,0 +1,6 @@
+{
+  "name": "AEM 1st Birthday",
+  "description": "An interactive 1st birthday cake for AEM with a sketchy, hand-drawn aesthetic. Experience the joy of blowing out the candle through microphone interaction or touch.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

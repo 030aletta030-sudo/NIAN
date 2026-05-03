@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "Wish": {
+      "title": "Wish",
+      "description": "A birthday wish for AEM",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The content of the wish"
+        },
+        "author": {
+          "type": "string",
+          "description": "The person making the wish"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the wish"
+        },
+        "colorIndex": {
+          "type": "integer",
+          "description": "Index for selecting a sketchy note background"
+        }
+      },
+      "required": ["text", "author", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/wishes/{wishId}": {
+      "schema": "Wish",
+      "description": "Collection of birthday wishes"
+    }
+  }
+}
